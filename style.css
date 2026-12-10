@@ -1,12 +1,12 @@
 /* ========== Theme ========== */
 :root {
-    --bg: #0f1024;
-    --bg-alt: #161832;
-    --card: #1f2244;
-    --text: #f1f0fb;
-    --muted: #b8b6d6;
-    --accent: #a78bfa;
-    --accent-2: #f472b6;
+    --bg: #0b1026;
+    --bg-alt: #111a3a;
+    --card: #18244d;
+    --text: #eaf1ff;
+    --muted: #9fb3dd;
+    --accent: #7aa2ff;
+    --accent-2: #a5d8ff;
     --header-h: 70px;
 }
 
