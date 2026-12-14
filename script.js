@@ -27,6 +27,11 @@
 
     document.body.classList.add('no-scroll');
 
+        // Always start at the top (ignore a saved scroll position or a #contact in the URL)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
     function showButton() {
         sub.classList.add('show');
         btn.classList.add('show');
@@ -46,6 +51,8 @@
         if (welcome.classList.contains('hide')) return;
         welcome.classList.add('hide');
         document.body.classList.remove('no-scroll');
+
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
         if (SHOW_ONLY_ONCE) {
             try { sessionStorage.setItem('welcomeSeen', '1'); } catch (e) {}
