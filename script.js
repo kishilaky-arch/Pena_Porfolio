@@ -72,3 +72,19 @@
         typeText(0);
     }
 })();
+
+// ===== Contact popup =====
+(function () {
+    var dialog = document.getElementById('contact-dialog');
+    var openBtn = document.getElementById('contact-btn');
+    var closeBtn = document.getElementById('contact-close');
+    if (!dialog || !openBtn) return;
+
+    openBtn.addEventListener('click', function () { dialog.showModal(); });
+    closeBtn.addEventListener('click', function () { dialog.close(); });
+
+    // Click outside the box to close it
+    dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+    });
+})();
