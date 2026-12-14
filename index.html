@@ -67,7 +67,7 @@
 
     <section id="about" class="page">
         <h2>About</h2>
-        <p>Hello! I'm Kyla! I am a passionate and motivated individual who enjoys learning new things, exploring technology and developping my skills.</p>
+        <p>Hello! I'm Kyla! I am a passionate and motivated individual who enjoys learning new things, exploring technology and developing my skills.</p>
     </section>
 
     <section id="hobbies" class="page">
@@ -101,14 +101,25 @@
         <h2>Contact</h2>
         <p>Want to get in touch? Send me an email.</p>
 
-        <ul class="contact-list">
-            <li>📧 <a href="mail to:kylapena29@gmail.com">kylapena29@gmail.com</a></li>
-            <li>📱 +63 940 100 332</li>
-            <li>📍 Silang, Cavite, 4118 Philippines</li>
-            <li>🐙 <a href="https://github.com/kishilaky-arch" target="_blank" rel="noopener">github.com/kishilaky-arch</a></li>
-        </ul>
+        <button class="button" id="contact-btn" type="button">Email Me</button>
 
-        <a class="button" href="mail to: kishilaky@gmail.com">Email Me</a>
+        <dialog id="contact-dialog" aria-labelledby="contact-title">
+            <div class="dialog-inner">
+                <h3 id="contact-title">Get in touch</h3>
+
+                <ul class="contact-list">
+                    <li>📧 <a href="mailto:kylapena29@gmail.com">kylapena29@gmail.com</a></li>
+                    <li>📱 +63 940 100 332</li>
+                    <li>📍 Silang, Cavite, 4118 Philippines</li>
+                    <li>🐙 <a href="https://github.com/kishilaky-arch" target="_blank" rel="noopener">github.com/kishilaky-arch</a></li>
+                </ul>
+
+                <div class="dialog-actions">
+                    <a class="button" href="mailto:kishilaky@gmail.com">Send Email</a>
+                    <button class="button button-ghost" id="contact-close" type="button">Close</button>
+                </div>
+            </div>
+        </dialog>
     </section>
 
     <footer>&copy; 2026 Kyla Peña. All rights reserved.</footer>
