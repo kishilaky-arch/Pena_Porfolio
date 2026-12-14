@@ -211,3 +211,23 @@ footer { padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .note { display: none; }
 }
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+}
+.contact-list a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.contact-list a:hover {
+    color: var(--accent-2);
+    text-decoration: underline;
+}
