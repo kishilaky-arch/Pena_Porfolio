@@ -358,7 +358,7 @@ button.button-ghost {
 #about .profile-photo {
     grid-column: 1;
     grid-row: 1 / span 2;
-    justify-self: start;
+    justify-self: center;
 }
 
 /* Smaller screens: stack the photo above the text again */
