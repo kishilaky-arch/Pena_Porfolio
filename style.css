@@ -150,7 +150,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
     background: var(--card);
     padding: 2rem 1.5rem;
     border-radius: 16px;
-    border: 1px solid rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(122, 162, 255, 0.2);
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .card:hover {
