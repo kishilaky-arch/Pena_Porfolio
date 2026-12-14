@@ -334,3 +334,12 @@ button.button-ghost {
     justify-content: center;
     gap: 0.8rem;
 }
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 4px solid var(--accent-2);
+    box-shadow: 0 8px 30px rgba(122, 162, 255, 0.25);
+}
