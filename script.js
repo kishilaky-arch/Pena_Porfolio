@@ -1,10 +1,11 @@
 // ===== Welcome screen =====
+// Shows a full-screen greeting first. The portfolio appears after "Enter Portfolio" is clicked.
 
 (function () {
     // ---- Settings you can change ----
-    var MESSAGE = "Hello, I'm Kyla!";   
-    var TYPING_SPEED = 90;              
-    var SHOW_ONLY_ONCE = false;         
+    var MESSAGE = "Hello, I'm Kyla!";   // text that gets typed out
+    var TYPING_SPEED = 90;              // milliseconds per letter
+    var SHOW_ONLY_ONCE = false;         // true = skip the welcome screen after the first visit in a tab
 
     var welcome = document.getElementById('welcome');
     if (!welcome) return;
@@ -15,7 +16,16 @@
     var greeting = document.getElementById('greeting');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    
+    // Jump to the very top instantly (no smooth-scroll animation)
+    function goTop() {
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+    }
+
+    // Skip the welcome screen if it was already seen in this tab
     if (SHOW_ONLY_ONCE) {
         try {
             if (sessionStorage.getItem('welcomeSeen') === '1') {
@@ -25,12 +35,15 @@
         } catch (e) {}
     }
 
+    // Stop the page from scrolling behind the welcome screen
     document.body.classList.add('no-scroll');
 
-        // Always start at the top (ignore a saved scroll position or a #contact in the URL)
+    // Always start at the top: ignore the browser's saved scroll position and any #hash in the URL
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    goTop();
+    window.addEventListener('load', goTop);
+    window.addEventListener('pageshow', goTop);
 
     function showButton() {
         sub.classList.add('show');
@@ -38,6 +51,7 @@
         btn.focus({ preventScroll: true });
     }
 
+    // Types the message one letter at a time
     function typeText(i) {
         typed.textContent = MESSAGE.slice(0, i);
         if (i < MESSAGE.length) {
@@ -47,24 +61,28 @@
         }
     }
 
+    // Fades the welcome screen away and reveals the front page
     function enter() {
         if (welcome.classList.contains('hide')) return;
         welcome.classList.add('hide');
         document.body.classList.remove('no-scroll');
-
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        goTop();
 
         if (SHOW_ONLY_ONCE) {
             try { sessionStorage.setItem('welcomeSeen', '1'); } catch (e) {}
         }
 
+        // Replay the hero greeting animation so it plays when the page is revealed
         if (greeting) {
             greeting.style.animation = 'none';
             void greeting.offsetWidth;
             greeting.style.animation = '';
         }
 
-        setTimeout(function () { welcome.remove(); }, 800);
+        setTimeout(function () {
+            welcome.remove();
+            goTop();
+        }, 800);
     }
 
     btn.addEventListener('click', enter);
@@ -79,6 +97,7 @@
         typeText(0);
     }
 })();
+
 
 // ===== Contact popup =====
 (function () {
