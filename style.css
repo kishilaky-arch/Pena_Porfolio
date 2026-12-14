@@ -28,9 +28,9 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 0 6%;
-    background: rgba(15, 16, 36, 0.85);
+    background: rgba(12, 21, 59, 0.85);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+    border-bottom: 1px solid rgba(122, 162, 255, 0.2);
     z-index: 100;
 }
 .logo { font-weight: 800; letter-spacing: 2px; white-space: nowrap; color: var(--accent); }
@@ -60,7 +60,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
     overflow: hidden;
     text-align: center;
     padding: var(--header-h) 6% 0;
-    background: linear-gradient(160deg, #0f1024 0%, #2a1e5c 55%, #4c2a6e 100%);
+    background: linear-gradient(160deg, #0c153b 0%, #16276b 55%, #2b4399 100%);
 }
 .cloud {
     position: absolute;
@@ -69,7 +69,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
     width: min(750px, 100%);
     aspect-ratio: 2 / 1;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.4), transparent 70%);
+    background: radial-gradient(ellipse, rgba(122, 162, 255, 0.35), transparent 70%);
     filter: blur(30px);
     animation: breathe 6s ease-in-out infinite;
 }
@@ -79,7 +79,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
     max-width: 750px;
     font-size: clamp(2.2rem, 6vw, 4.5rem);
     line-height: 1.2;
-    text-shadow: 0 4px 30px rgba(167, 139, 250, 0.7);
+    text-shadow: 0 4px 30px rgba(122, 162, 255, 0.6);
     animation: fade-up 1.2s ease both;
 }
 
@@ -230,4 +230,107 @@ footer { padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.
 .contact-list a:hover {
     color: var(--accent-2);
     text-decoration: underline;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ========== Welcome screen ========== */
+body.no-scroll { overflow: hidden; }
+
+#welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 6%;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg-alt) 55%, var(--card) 100%);
+    transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+}
+#welcome.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+.welcome-box { position: relative; z-index: 2; }
+.welcome-title {
+    min-height: 1.3em;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+    text-shadow: 0 4px 30px rgba(122, 162, 255, 0.6);
+}
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 6px;
+    background: var(--accent-2);
+    vertical-align: -0.1em;
+    animation: blink 0.8s steps(1) infinite;
+}
+#welcome-sub {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#enter-btn {
+    margin-top: 2rem;
+    padding: 0.8rem 2.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.6s ease 0.2s, transform 0.3s ease;
+}
+#welcome-sub.show, #enter-btn.show { opacity: 1; transform: none; }
+#enter-btn.show { pointer-events: auto; }
+#enter-btn.show:hover { transform: scale(1.05); }
+#enter-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+/* ========== Contact popup ========== */
+button.button { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+button.button-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+
+#contact-dialog {
+    margin: auto;
+    width: min(420px, 90vw);
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+#contact-dialog::backdrop {
+    background: rgba(5, 8, 20, 0.7);
+    backdrop-filter: blur(4px);
+}
+#contact-dialog[open] { animation: fade-up 0.4s ease both; }
+.dialog-inner { padding: 2rem 1.5rem; }
+#contact-dialog h3 { color: var(--accent); font-size: 1.5rem; }
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
 }
