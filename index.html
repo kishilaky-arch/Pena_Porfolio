@@ -5,8 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MY PORTFOLIO</title>
     <link rel="stylesheet" href="style.css">
+        <noscript><style>#welcome { display: none; }</style></noscript>
 </head>
 <body>
+        <!-- ================= Welcome screen ================= -->
+    <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome">
+        <div class="notes" aria-hidden="true">
+            <span class="note rise" style="--x:12%; --size:1.8rem; --time:9s; --delay:-2s; --sway:30px; --rot:12deg;">♪</span>
+            <span class="note fall" style="--x:28%; --size:2.4rem; --time:11s; --delay:-5s; --sway:-40px; --rot:-15deg;">♬</span>
+            <span class="note rise" style="--x:45%; --size:1.4rem; --time:8s; --delay:-1s; --sway:25px; --rot:8deg;">♩</span>
+            <span class="note fall" style="--x:62%; --size:3rem; --time:13s; --delay:-7s; --sway:50px; --rot:20deg;">♫</span>
+            <span class="note rise" style="--x:78%; --size:2rem; --time:10s; --delay:-4s; --sway:-30px; --rot:-10deg;">♪</span>
+            <span class="note fall" style="--x:90%; --size:1.6rem; --time:12s; --delay:-9s; --sway:35px; --rot:14deg;">♬</span>
+        </div>
+
+        <div class="welcome-box">
+            <p class="welcome-title"><span id="welcome-typed"></span><span class="cursor" aria-hidden="true"></span></p>
+            <p id="welcome-sub">Welcome to my portfolio</p>
+            <button id="enter-btn" type="button">Enter Portfolio</button>
+        </div>
+    </div>
+    
     <header>
         <div class="logo">MY PORTFOLIO</div>
         <nav>
