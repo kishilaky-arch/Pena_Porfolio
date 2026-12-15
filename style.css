@@ -384,7 +384,6 @@ button.button-ghost {
   font-weight: 600;
 }
 
-/* Mobile responsiveness */
 @media (max-width: 600px) {
   .about-container {
     padding: 28px 20px;
